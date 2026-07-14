@@ -1,0 +1,1252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<meta name="apple-mobile-web-app-title" content="Viva Voce"/>
+<meta name="theme-color" content="#F6F1E6"/>
+<title>Viva Voce — Mock Defence</title>
+
+<title>Viva Voce — Mock Defence · CRM Strategy in B2B SPOs (DACH)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sage:#9EAF98; --sage-deep:#5E7859; --sage-mid:#738F6E;
+  --cream:#F6F1E6; --cream-2:#EDE5D3; --cream-3:#E2D8C5;
+  --clay:#C07048; --clay-soft:#CB8060; --clay-deep:#A85C38;
+  --ink:#39433A; --ink-soft:#5E6E58; --muted:#7A8A74;
+  --line:rgba(55,65,50,0.11); --line-s:rgba(55,65,50,0.2);
+  --sh:0 18px 48px -18px rgba(40,52,38,.42);
+  --sh2:0 8px 24px -12px rgba(40,52,38,.32);
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"Nunito Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--sage);-webkit-font-smoothing:antialiased;min-height:100%}
+
+/* ── fixed scene ─────────────────────────── */
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+#bg svg{width:100%;height:100%;display:block}
+
+/* ── layout shell ────────────────────────── */
+.shell{position:relative;z-index:1;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;
+  padding:72px 16px 96px}
+
+/* ── topbar ──────────────────────────────── */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:20;height:56px;
+  backdrop-filter:blur(12px);
+  background:linear-gradient(180deg,rgba(246,241,230,.88),rgba(246,241,230,.5));
+  border-bottom:1px solid rgba(55,65,50,.08);
+  display:flex;align-items:center;padding:0 20px;gap:12px}
+.mark{display:flex;align-items:center;gap:10px;background:none;border:none;cursor:pointer;padding:4px 6px;border-radius:12px;transition:.15s;font-family:inherit}
+.mark:hover{background:rgba(55,65,50,.06)}
+.mark:hover .crest{background:var(--clay);color:#fff;border-color:var(--clay)}
+.crest{width:28px;height:28px;border-radius:50%;background:var(--cream);
+  border:1.5px solid var(--clay);display:grid;place-items:center;
+  color:var(--clay);font-family:var(--serif);font-weight:600;font-size:14px;flex:none}
+.brand b{font-family:var(--serif);font-weight:600;font-size:14px;color:var(--ink);display:block;line-height:1.1}
+.brand span{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-soft)}
+.sp{flex:1}
+.clockrow{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums;font-weight:700;font-size:14px;color:var(--ink)}
+.pill{padding:2px 10px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--cream)}
+.pill.ok{color:var(--sage-deep)}.pill.fast{color:var(--clay)}.pill.slow{color:var(--clay-deep)}
+
+/* ── card ────────────────────────────────── */
+.card{width:100%;max-width:580px;background:var(--cream);border-radius:26px;
+  padding:28px 26px 26px;box-shadow:var(--sh);position:relative}
+.card+.card{margin-top:16px}
+.card.center{text-align:center}
+
+/* ── exam card has the orb floating above ── */
+.exam-card{padding-top:58px}
+.orb{position:absolute;top:-42px;left:50%;transform:translateX(-50%);
+  width:84px;height:84px;border-radius:50%;background:var(--cream);
+  border:2px solid var(--clay);display:grid;place-items:center;
+  box-shadow:0 12px 28px -10px rgba(40,52,38,.48);
+  transition:border-color .4s,box-shadow .4s;z-index:2}
+.orb .g{font-family:var(--serif);font-size:28px;font-weight:600;color:var(--clay);line-height:1;transition:.4s}
+.orb::before,.orb::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--clay);opacity:0}
+.orb.speaking{border-color:var(--clay)}
+.orb.speaking::before{animation:rip 2.2s ease-out infinite}
+.orb.speaking::after{animation:rip 2.2s ease-out .9s infinite}
+@keyframes rip{0%{opacity:.45;transform:scale(1)}100%{opacity:0;transform:scale(1.8)}}
+.orb.listening{border-color:var(--sage-deep);animation:bth 2.6s ease-in-out infinite}
+.orb.listening .g{color:var(--sage-deep)}
+@keyframes bth{0%,100%{box-shadow:0 12px 28px -10px rgba(40,52,38,.48)}50%{box-shadow:0 12px 28px -10px rgba(40,52,38,.48),0 0 0 9px rgba(94,120,89,.16)}}
+
+/* ── typography ──────────────────────────── */
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--clay);font-weight:800;margin-bottom:10px}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(26px,5vw,36px);line-height:1.08;letter-spacing:-.01em;color:var(--ink);margin-bottom:.3em}
+h1 em{color:var(--sage-deep);font-style:italic;font-weight:400}
+.lede{color:var(--ink-soft);font-size:15.5px;line-height:1.6;margin-bottom:0}
+
+/* ── status line ─────────────────────────── */
+.status{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);height:14px;font-weight:800;margin-bottom:16px}
+.status.live{color:var(--sage-deep)}.status.talk{color:var(--clay)}
+
+/* ── question ────────────────────────────── */
+.qmeta{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--clay);font-weight:800;margin-bottom:12px}
+.qmeta .sep{color:var(--cream-3);margin:0 7px}
+.qtext{font-family:var(--serif);font-weight:500;font-size:clamp(20px,3.2vw,27px);line-height:1.34;max-width:28ch;margin:0 auto 6px;color:var(--ink)}
+.qtext.follow{font-style:italic;color:var(--ink-soft);font-size:clamp(17px,2.8vw,22px)}
+.qtext.follow::before{content:"↳  ";color:var(--clay);font-style:normal}
+
+/* ── answer box ──────────────────────────── */
+.abox{margin:20px auto 0;max-width:100%;background:var(--cream-2);border:1px solid var(--line);
+  border-radius:18px;padding:16px 18px;min-height:100px}
+.albl{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+  font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.dot.on{background:var(--sage-deep);animation:dp 1.4s infinite}
+@keyframes dp{0%{box-shadow:0 0 0 0 rgba(94,120,89,.5)}70%{box-shadow:0 0 0 8px rgba(94,120,89,0)}100%{box-shadow:0 0 0 0 rgba(94,120,89,0)}}
+.live-tx{font-size:15.5px;color:var(--ink);min-height:50px;white-space:pre-wrap;word-break:break-word}
+.live-tx .interim{color:var(--muted)}
+.live-tx .ph{color:var(--muted);font-style:italic}
+textarea.typed{width:100%;min-height:88px;resize:vertical;background:transparent;
+  border:none;outline:none;color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.55}
+textarea.typed::placeholder{color:var(--muted);font-style:italic}
+
+/* ── controls ────────────────────────────── */
+.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{appearance:none;cursor:pointer;font-family:var(--sans);font-weight:800;font-size:14.5px;
+  padding:12px 20px;border-radius:14px;border:none;color:var(--ink);
+  background:var(--cream-3);transition:.15s;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--sh2)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.rec{background:linear-gradient(180deg,var(--clay-soft),var(--clay));color:#fff}
+.btn.rec .mic{width:8px;height:8px;border-radius:50%;background:#ffe6db;animation:dp 1.2s infinite}
+.btn.done{background:linear-gradient(180deg,var(--sage-mid),var(--sage-deep));color:#fff}
+.btn.start{background:linear-gradient(180deg,var(--sage-mid),var(--sage-deep));color:#fff}
+
+.miniact{display:flex;justify-content:center;margin:14px 0 2px}
+.lnk{background:none;border:none;cursor:pointer;color:var(--muted);font-size:12.5px;
+  font-weight:700;font-family:var(--sans);padding:5px 10px;border-radius:9px;transition:.14s;display:inline-flex;align-items:center;gap:6px}
+.lnk:hover{color:var(--ink);background:rgba(55,65,50,.06)}
+
+/* ── setup controls ──────────────────────── */
+.field{margin-bottom:20px}
+.field:last-child{margin-bottom:0}
+.flabel{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-soft);margin-bottom:8px;font-weight:800}
+.seg{display:flex;gap:7px;flex-wrap:wrap}
+.seg button{appearance:none;cursor:pointer;font-family:var(--sans);font-size:13.5px;font-weight:700;
+  color:var(--ink-soft);background:var(--cream-2);border:1px solid var(--line);
+  padding:9px 14px;border-radius:12px;transition:.16s}
+.seg button:hover{color:var(--ink);border-color:var(--line-s)}
+.seg button[aria-pressed="true"]{color:#fff;background:linear-gradient(180deg,var(--clay-soft),var(--clay));
+  border-color:transparent;box-shadow:0 6px 16px -8px rgba(192,112,72,.7)}
+.row2{display:flex;gap:14px;flex-wrap:wrap}
+.row2 .field{flex:1;min-width:190px}
+
+.tog{display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none}
+.tog input{position:absolute;opacity:0;width:0;height:0}
+.sw{width:44px;height:24px;border-radius:999px;background:var(--cream-3);position:relative;transition:.2s;flex:none}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;
+  background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.tog input:checked+.sw{background:var(--sage-mid)}
+.tog input:checked+.sw::after{transform:translateX(20px)}
+.tog-tx b{display:block;font-size:14px;color:var(--ink);font-weight:800}
+.tog-tx span{font-size:12px;color:var(--muted)}
+
+.cta{appearance:none;cursor:pointer;font-family:var(--sans);font-weight:800;font-size:15px;color:#fff;
+  background:linear-gradient(180deg,var(--clay-soft),var(--clay));border:none;
+  padding:14px 24px;border-radius:15px;box-shadow:0 12px 26px -10px rgba(192,112,72,.65);transition:.16s}
+.cta:hover{transform:translateY(-1px);box-shadow:0 16px 30px -10px rgba(192,112,72,.75)}
+.cta.sage-btn{background:linear-gradient(180deg,var(--sage-mid),var(--sage-deep));box-shadow:0 12px 26px -10px rgba(94,120,89,.6)}
+.cta.ghost{background:var(--cream-2);color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+.cta.ghost:hover{border-color:var(--line-s);transform:none}
+
+.warn{margin-top:14px;font-size:12.5px;color:var(--clay-deep);background:rgba(192,112,72,.08);
+  border:1px solid rgba(192,112,72,.2);border-radius:12px;padding:12px 14px}
+.warn b{color:var(--ink)}
+.warn code{background:rgba(55,65,50,.08);padding:0 5px;border-radius:4px;font-size:11.5px;font-family:ui-monospace,monospace}
+.hint{font-size:12.5px;color:var(--ink-soft);text-align:center;margin-top:14px;max-width:480px}
+
+/* ── bank ────────────────────────────────── */
+details.bank{width:100%;max-width:580px;margin-top:14px;border-radius:18px;
+  background:var(--cream);box-shadow:var(--sh2);overflow:hidden}
+details.bank>summary{cursor:pointer;list-style:none;padding:15px 18px;font-weight:800;
+  font-size:14px;color:var(--ink);display:flex;align-items:center;gap:9px}
+details.bank>summary::-webkit-details-marker{display:none}
+.chev{color:var(--clay);transition:.2s;font-size:12px}
+details.bank[open]>summary .chev{transform:rotate(90deg)}
+.bankbody{padding:0 20px 18px;font-size:13.5px;color:var(--ink-soft);max-height:420px;overflow-y:auto}
+.bankbody h4{font-family:var(--serif);color:var(--clay);font-size:14.5px;margin:16px 0 5px;font-weight:600}
+.bankbody ul{padding-left:16px}
+.bankbody li{margin:4px 0;line-height:1.4}
+
+/* ── footbar ─────────────────────────────── */
+.footbar{position:fixed;left:0;right:0;bottom:0;z-index:20;height:52px;
+  backdrop-filter:blur(12px);
+  background:linear-gradient(0deg,rgba(246,241,230,.9),rgba(246,241,230,.55));
+  border-top:1px solid rgba(55,65,50,.08);
+  display:flex;align-items:center;padding:0 18px;gap:12px}
+.footbar .lnk{color:var(--ink-soft)}
+.prog{flex:1;height:6px;border-radius:999px;background:rgba(55,65,50,.12);overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--clay),var(--clay-soft));width:0;transition:width .5s}
+
+/* ── review ──────────────────────────────── */
+.statrow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.stat{flex:1;min-width:120px;background:var(--cream);border-radius:16px;
+  padding:16px;box-shadow:var(--sh2);text-align:center}
+.stat .num{font-family:var(--serif);font-size:28px;font-weight:600;color:var(--clay);line-height:1}
+.stat .lbl{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:6px;font-weight:800}
+
+.qa{border-bottom:1px solid var(--line);padding:16px 0}
+.qa:last-child{border-bottom:none}
+.qlabel{font-size:10px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:4px;font-weight:800}
+.qlabel.ex{color:var(--clay)}.qlabel.ca{color:var(--sage-deep)}
+.ex-q{font-family:var(--serif);font-size:16.5px;color:var(--ink);line-height:1.38}
+.ex-q.f{font-style:italic;color:var(--ink-soft);font-size:14.5px}
+.ca-a{font-size:14.5px;color:var(--ink);white-space:pre-wrap;margin:8px 0 4px;
+  padding-left:12px;border-left:2px solid var(--sage-mid)}
+.ca-a.empty{color:var(--muted);font-style:italic;border-color:var(--line)}
+.qt{font-size:11.5px;color:var(--muted);margin-top:8px;font-weight:700}
+.actbar{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 22px}
+
+@media(max-width:500px){
+  .shell{padding:68px 12px 92px}
+  h1{font-size:24px}
+  .card{padding:22px 16px}
+  .exam-card{padding-top:52px}
+  .btn{padding:11px 14px;font-size:13.5px}
+  .orb{width:72px;height:72px;top:-36px}
+}
+
+  /* ── PWA / mobile polish ──────────────────── */
+  /* safe area insets for notch phones */
+  .shell{padding-top:calc(68px + env(safe-area-inset-top));
+         padding-bottom:calc(92px + env(safe-area-inset-bottom));
+         padding-left:max(16px,env(safe-area-inset-left));
+         padding-right:max(16px,env(safe-area-inset-right))}
+  .topbar{padding-left:max(16px,env(safe-area-inset-left));
+          padding-right:max(16px,env(safe-area-inset-right));
+          top:env(safe-area-inset-top)}
+  .footbar{padding-left:max(18px,env(safe-area-inset-left));
+           padding-right:max(18px,env(safe-area-inset-right));
+           padding-bottom:max(0px,env(safe-area-inset-bottom))}
+  /* larger tap targets on mobile */
+  @media(max-width:600px){
+    .btn,.cta{min-height:48px}
+    .seg button{min-height:44px;font-size:14px}
+    .lnk{min-height:40px;padding:8px 12px}
+    .tog{padding:6px 0}
+    .card{border-radius:20px}
+    .abox{min-height:120px}
+    /* bigger orb on small screens */
+    .orb{width:76px;height:76px;top:-38px}
+    .orb .g{font-size:26px}
+  }
+  /* prevent iOS bounce on background */
+  body{overscroll-behavior:none;-webkit-overflow-scrolling:touch}
+  /* hide install hint on non-mobile */
+  .install-hint{display:none}
+  @media(max-width:600px){.install-hint{display:block}}
+
+  /* ── mobile performance ── */
+  @media(max-width:600px){
+    #bg svg{will-change:auto}
+    .card{backdrop-filter:none}
+    .topbar,.footbar{backdrop-filter:blur(6px)}
+    textarea.typed{min-height:120px;font-size:17px}
+    .abox{min-height:140px}
+  }
+</style>
+</head>
+<body>
+
+<!-- fixed landscape scene -->
+<div id="bg"></div>
+
+<!-- topbar -->
+<div class="topbar">
+  <button class="mark" id="btnHome" title="Back to start">
+    <div class="crest">⌂</div>
+    <div class="brand"><b>Viva Voce</b><span>Swansea University · DBA</span></div>
+  </button>
+  <div class="sp"></div>
+  <div class="clockrow" id="clockRow" style="display:none">
+    <span class="pill ok" id="pill">on pace</span>
+    <span id="clock">0:00</span>
+  </div>
+</div>
+
+<!-- ═══════════ SETUP ═══════════ -->
+<div class="shell" id="s-setup">
+  <div class="card">
+    <p class="eyebrow">DBA · Swansea University · 9 July</p>
+    <h1>Your defence,<br><em>rehearsed gently.</em></h1>
+    <p class="lede">A simulated panel takes you through a ~90-minute examination of your dissertation,
+      <em>"CRM Strategy in B2B Sales Performance Organisations (DACH)."</em>
+      The examiner asks aloud, listens, acknowledges briefly, and probes with thesis-specific follow-ups (numbered 1.1).</p>
+    <div style="height:22px"></div>
+
+    <div class="field">
+      <span class="flabel">Answer mode</span>
+      <div class="seg" data-g="mode">
+        <button data-v="voice" aria-pressed="true">🎙 Speak (microphone)</button>
+        <button data-v="type" aria-pressed="false">⌨ Type</button>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <span class="flabel">Number of questions</span>
+        <div class="seg" data-g="count">
+          <button data-v="15" aria-pressed="false">15 · short</button>
+          <button data-v="25" aria-pressed="true">25 · full</button>
+          <button data-v="40" aria-pressed="false">40 · marathon</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="flabel">Examiner follow-ups</span>
+        <div class="seg" data-g="probe">
+          <button data-v="on" aria-pressed="true">on · realistic</button>
+          <button data-v="off" aria-pressed="false">off</button>
+        </div>
+      </div>
+    </div>
+    <div class="field">
+      <span class="flabel">Auto-continue after silence</span>
+      <div class="seg" data-g="silence">
+        <button data-v="0" aria-pressed="false">off</button>
+        <button data-v="6" aria-pressed="false">6 s</button>
+        <button data-v="9" aria-pressed="true">9 s</button>
+        <button data-v="12" aria-pressed="false">12 s</button>
+      </div>
+    </div>
+    <div class="field">
+      <label class="tog"><input type="checkbox" id="chkVoice" checked><span class="sw"></span>
+        <span class="tog-tx"><b>Examiner voice (TTS)</b><span>Reads each question aloud</span></span></label>
+    </div>
+    <div class="field">
+      <label class="tog"><input type="checkbox" id="chkShuffle"><span class="sw"></span>
+        <span class="tog-tx"><b>Shuffle order</b><span>Otherwise: chapter order 1–8</span></span></label>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
+      <button class="cta" id="btnStart">Begin examination →</button>
+      <button class="cta ghost" id="btnTestVoice">🔊 Test voice</button>
+    </div>
+    <div class="warn" id="micWarn">
+      <b>Microphone mode:</b> download this file and open it <b>in Google Chrome</b>
+      (double-click the <code>.html</code> file). The in-chat preview blocks microphone access.
+      On first launch Chrome will ask — please choose "Allow".
+    </div>
+  </div>
+
+
+  <div class="card install-hint" style="background:linear-gradient(135deg,#E8DFC8,#F0E9D6);border:1px solid rgba(192,112,72,.2);text-align:center;padding:18px 20px">
+    <div style="font-size:22px;margin-bottom:8px">📲</div>
+    <p style="font-family:var(--serif);font-size:16px;font-weight:600;color:var(--ink);margin-bottom:6px">Install as app</p>
+    <p style="font-size:13px;color:var(--ink-soft);line-height:1.5;margin-bottom:12px">
+      <b>Safari (iPhone):</b> tap the Share button ↑ then "Add to Home Screen".<br>
+      <b>Chrome (Android):</b> tap ⋮ menu → "Add to Home screen".</p>
+    <p style="font-size:12px;color:var(--muted)">Works offline · Full-screen · No browser bar</p>
+  </div>
+
+  <details class="bank">
+    <summary><span class="chev">▸</span> Full question bank — all chapters (reference)</summary>
+    <div class="bankbody" id="bankBody"></div>
+  </details>
+  <p class="hint">Speak freely and aloud, as in the real room. At the end you get the full transcript —
+    paste it back to me for content feedback on your answers.</p>
+</div>
+
+<!-- ═══════════ EXAM ═══════════ -->
+<div class="shell" id="s-exam" style="display:none">
+  <div class="card exam-card center">
+    <div class="status" id="status">ready</div>
+    <div class="qmeta" id="qmeta">Question 1 of 25 <span class="sep">·</span> Opening</div>
+    <p class="qtext" id="qtext">…</p>
+    <div class="abox">
+      <div class="albl"><span class="dot" id="dot"></span><span id="reclbl">Your answer</span></div>
+      <div class="live-tx" id="liveTx"><span class="ph">Recording starts automatically after the question.</span></div>
+      <textarea class="typed" id="typedTx" placeholder="Type or use the 🎤 dictation button on your keyboard…" style="display:none"></textarea>
+    </div>
+    <div class="controls" id="controls"></div>
+  </div>
+
+  <div class="footbar">
+    <button class="lnk footbar" id="btnPause">❚❚ Pause</button>
+    <div class="prog"><i id="progFill"></i></div>
+    <button class="lnk" id="btnEnd">End & transcript ›</button>
+  </div>
+</div>
+
+<!-- ═══════════ REVIEW ═══════════ -->
+<div class="shell" id="s-review" style="display:none">
+  <div class="card">
+    <p class="eyebrow">Session complete</p>
+    <h1>Your transcript</h1>
+    <p class="lede">Paste it back to me in the chat for content feedback — where to be more precise, concise, or better evidenced.</p>
+    <div style="height:18px"></div>
+    <div class="statrow" id="statRow"></div>
+    <div class="actbar">
+      <button class="cta" id="btnCopy">⧉ Copy transcript</button>
+      <button class="cta sage-btn" id="btnDL">⤓ Save .txt</button>
+      <button class="cta ghost" id="btnRestart">↻ New session</button>
+    </div>
+    <div id="txOut"></div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════
+   LANDSCAPE SVG — full-bleed background
+   ══════════════════════════════════════ */
+document.getElementById("bg").innerHTML=`
+<svg viewBox="0 0 1000 660" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F3E8D4"/><stop offset=".55" stop-color="#E8DDCA"/><stop offset="1" stop-color="#D8D6BC"/>
+    </linearGradient>
+    <linearGradient id="rv" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B4D0C2"/><stop offset="1" stop-color="#8CB2A2"/>
+    </linearGradient>
+    <linearGradient id="gr" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#95AB89"/><stop offset="1" stop-color="#7C9472"/>
+    </linearGradient>
+  </defs>
+  <!-- sky -->
+  <rect width="1000" height="660" fill="url(#sk)"/>
+  <!-- sun -->
+  <circle cx="820" cy="118" r="44" fill="#F5EDDA" opacity=".9"/>
+  <!-- birds -->
+  <g stroke="#7C8877" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".6">
+    <path d="M190 148 q9-7 18 0 q9-7 18 0"/>
+    <path d="M256 175 q6-5 12 0 q6-5 12 0"/>
+    <path d="M148 172 q5-4 10 0 q5-4 10 0"/>
+  </g>
+  <!-- far mountains -->
+  <path d="M0 315 L110 148 L195 286 L305 130 L418 296 L528 138 L638 296 L760 133 L872 296 L1000 210 L1000 415 L0 415Z" fill="#EAC9A0"/>
+  <!-- mid mountains -->
+  <path d="M0 356 L145 244 L265 342 L390 226 L520 344 L650 242 L785 344 L912 254 L1000 285 L1000 458 L0 458Z" fill="#DAB184"/>
+  <!-- ground base -->
+  <rect x="0" y="345" width="1000" height="315" fill="url(#gr)"/>
+  <!-- ground roll -->
+  <path d="M0 394 q205-50 418-10 q252 42 582-16 L1000 660 L0 660Z" fill="#82987B"/>
+  <!-- river -->
+  <path d="M465 356 C450 452 385 565 330 660 L672 660 C620 565 562 458 538 356Z" fill="url(#rv)"/>
+  <!-- river highlight -->
+  <path d="M495 368 C490 460 458 568 436 660 L464 660 C488 568 514 464 518 368Z" fill="#C8DDD0" opacity=".45"/>
+  <!-- LEFT trees -->
+  <rect x="72" y="504" width="8" height="50" fill="#6B5836" rx="2"/><circle cx="76" cy="492" r="26" fill="#B06438"/>
+  <rect x="132" y="526" width="7" height="44" fill="#6B5836" rx="2"/><circle cx="135.5" cy="516" r="21" fill="#C8994A"/>
+  <rect x="34" y="548" width="7" height="42" fill="#6B5836" rx="2"/><circle cx="37.5" cy="538" r="20" fill="#8B9856"/>
+  <rect x="188" y="556" width="7" height="40" fill="#6B5836" rx="2"/><circle cx="191.5" cy="548" r="18" fill="#B06438"/>
+  <rect x="224" y="528" width="7" height="48" fill="#6B5836" rx="2"/><circle cx="227.5" cy="517" r="22" fill="#C8994A"/>
+  <!-- RIGHT trees -->
+  <rect x="908" y="498" width="9" height="54" fill="#6B5836" rx="2"/><circle cx="912.5" cy="485" r="28" fill="#C8994A"/>
+  <rect x="854" y="528" width="7" height="44" fill="#6B5836" rx="2"/><circle cx="857.5" cy="517" r="22" fill="#B06438"/>
+  <rect x="954" y="544" width="7" height="42" fill="#6B5836" rx="2"/><circle cx="957.5" cy="534" r="20" fill="#8B9856"/>
+  <rect x="790" y="558" width="7" height="40" fill="#6B5836" rx="2"/><circle cx="793.5" cy="550" r="18" fill="#C8994A"/>
+  <rect x="750" y="530" width="7" height="48" fill="#6B5836" rx="2"/><circle cx="753.5" cy="519" r="22" fill="#B06438"/>
+  <!-- deer right bank -->
+  <g fill="#557050" opacity=".88" transform="translate(695,540) scale(1.1)">
+    <ellipse cx="14" cy="7.5" rx="13.5" ry="6"/>
+    <rect x="2" y="11" width="2.4" height="12" rx="1"/>
+    <rect x="9" y="11" width="2.4" height="12" rx="1"/>
+    <rect x="20" y="11" width="2.4" height="12" rx="1"/>
+    <rect x="26" y="11" width="2.4" height="12" rx="1"/>
+    <circle cx="28" cy="3" r="3.4"/>
+    <path d="M26 5 q4-3 6-10 M28-1 q2-1 4 0 M28-4 q2-1 4 0" stroke="#557050" stroke-width="1.4" fill="none"/>
+  </g>
+</svg>`;
+
+/* ══════════════════════════════════════
+   QUESTION BANK
+   ══════════════════════════════════════ */
+/* ══════════════════════════════════════
+   QUESTION POOL — large pool, random pick per session
+   Organised by chapter. Each session draws different questions.
+   ══════════════════════════════════════ */
+const POOL={
+  "Opening":[
+    {q:"Please begin by summarising your thesis and its central argument \u2014 take two to three minutes.",
+     follow:["Good. Now give me that in a single sentence.","What is the one idea that holds the entire thesis together?"]},
+    {q:"How would you summarise your dissertation in two to three minutes for someone outside your field?",
+     follow:["And what is the central research contribution, in one sentence?","What binds this thesis together as a single, coherent piece of work?"]},
+    {q:"Can you start by telling us what this thesis is about and why it matters?",
+     follow:["Now condense that into one sentence for the record.","What motivated and inspired you to carry out this research?"]}
+  ],
+  "Ch1 \u2013 Introduction":[
+    {q:"What drew you to this topic \u2014 CRM strategy in B2B sales performance organisations?",
+     follow:["How much of that interest came from your SAP ecosystem experience, and does that closeness help or hinder you?","Why CRM strategy specifically, rather than sales technology adoption or sales leadership?"]},
+    {q:"State the problem at the heart of your thesis.",
+     follow:["Why does that problem deserve a doctorate \u2014 what genuinely did not exist before your study?","Who experiences this problem in practice, and how did you establish that?"]},
+    {q:"What is the theoretical and practical context of your research?",
+     follow:["What are the main issues and debates in this subject area?","Which of these does your research address directly?"]},
+    {q:"Walk me through your choice of context \u2014 B2B SPOs in the DACH region.",
+     follow:["What makes DACH distinctive enough that your findings aren\u2019t just a regional replication of Anglo-American CRM work?","Would a single-country focus have strengthened the study?"]},
+    {q:"Why is the problem you have tackled worth tackling?",
+     follow:["What motivated you \u2014 was this an intellectual puzzle or a practical frustration?","What initially interested you about this intersection of CRM, digital transformation, and B2B sales?"]}
+  ],
+  "Ch2 \u2013 Literature DT":[
+    {q:"What is the key content of Chapter 2, your theoretical foundations?",
+     follow:["How do you define CRM and digital transformation, and why those definitions?","Where do your definitions diverge from the dominant ones in the literature?"]},
+    {q:"What does the literature tell us about the forces driving and blocking digital transformation for B2B firms in DACH?",
+     follow:["Where does the DACH picture diverge from what the broader DT literature would predict?","Is CRM a strategy, a process, or a technology in your framing \u2014 and does the distinction hold up?"]},
+    {q:"What theoretical lens does your study sit within, and why socio-technical theory in particular?",
+     follow:["Give me a concrete example from your data where the socio-technical dynamic is visible.","What does socio-technical theory offer that dynamic capabilities or institutional theory does not?"]},
+    {q:"Why does this study focus on B2B SPOs, and why is the DACH region interesting?",
+     follow:["How do the drivers and challenges of DT differ between DACH and other regions?","Who has had the strongest influence in the development of your subject area, in theory and in practice?"]}
+  ],
+  "Ch3 \u2013 Literature CRM":[
+    {q:"Describe the heart of your CRM-strategy literature review. What gap did it reveal?",
+     follow:["Name the three published works closest to yours and explain how each differs.","Who has shaped this field most \u2014 in theory and in practice?"]},
+    {q:"How did you go about scoping and selecting your literature?",
+     follow:["CRM knowledge lives heavily in grey literature. How did you treat consultant reports and vendor white papers?","How did you decide when your literature review was complete?"]},
+    {q:"What key gap in the existing literature does your study directly address?",
+     follow:["Be honest \u2014 is that a genuine theoretical gap, or primarily a contextual one?","How does your work position itself within the broader CRM strategy and DT research?"]},
+    {q:"How does your work fit into the existing body of research on CRM strategy and digital transformation?",
+     follow:["What published work is closest to yours, and how is your work different?","What criteria did you use to identify the key literature?"]},
+    {q:"On what grounds did you construct your conceptual framework, and why that particular structure?",
+     follow:["Did the framework shape what you were able to find \u2014 did it constrain your vision?","Did the data force you to revise the framework, or did it survive intact?"]},
+    {q:"What are the most recent major developments in your area of research?",
+     follow:["How did your research questions emerge from the literature?","What were your key concepts, and how do they relate to each other?"]}
+  ],
+  "Ch4 \u2013 Methodology":[
+    {q:"Take me through your methodological choices.",
+     follow:["Which single methodological decision had the greatest consequences for your findings?","What would a reader need to replicate your study?"]},
+    {q:"Describe the ontological and epistemological foundations of your work.",
+     follow:["As an interpretivist, what kind of knowledge claim are you entitled to make?","How did your paradigmatic stance shape every stage of the research design?"]},
+    {q:"Why qualitative thematic analysis \u2014 and why Braun and Clarke rather than another approach?",
+     follow:["Reflexive TA or codebook TA \u2014 which did you actually do, and are you using the correct label?","What would a mixed-methods design have given you that you chose to give up?"]},
+    {q:"Which other methodological approaches did you seriously consider, and why did you set them aside?",
+     follow:["What would grounded theory or a case-study design have added \u2014 or cost you?","What would you have gained by using another approach entirely?"]},
+    {q:"How did you identify and recruit your 23 experts, and why is purposive sampling appropriate here?",
+     follow:["23 interviews across 12 industries \u2014 isn\u2019t that spread too thin per industry?","What was your working definition of \u2018expert\u2019, and could that criterion have skewed your sample?"]},
+    {q:"How did you know when you had enough data?",
+     follow:["Saturation is contested in reflexive TA \u2014 how do you defend using it?","Can you pinpoint roughly where new themes stopped emerging?"]},
+    {q:"Your interviews were in German; your thesis is in English. Walk me through how you handled that.",
+     follow:["How do you guard against coding nuances shifting between languages?","Did you code in German or English \u2014 and why does that decision matter?"]},
+    {q:"Walk me through your thematic analysis step by step, from raw transcript to final theme.",
+     follow:["Take one central theme and show me how it grew from the codes, not imposed top-down.","What role did MAXQDA play \u2014 and what did it not do for you?"]},
+    {q:"You practise CRM professionally. How did you manage the risk of bias in your analysis?",
+     follow:["Give me a specific moment where your data pushed back against your assumptions.","How did your own view of CRM strategy change over the course of the study?"]},
+    {q:"What ethical issues arose and how did you resolve them?",
+     follow:["How did you protect anonymity of senior professionals in a small DACH community?","Did you experience any particular problems of access in collecting your data?"]},
+    {q:"How did you establish that your qualitative findings are credible?",
+     follow:["Did you member-check? If not, why should this panel accept your interpretations?","What is your answer to someone who simply asks: how do you know you are right?"]},
+    {q:"What were the crucial research decisions you made?",
+     follow:["What did each decision cost you?","How has your view of your research topic changed since you started?"]}
+  ],
+  "Ch5 \u2013 Findings Participants":[
+    {q:"Lay out your central themes and your three most significant findings.",
+     follow:["Which finding genuinely surprised you \u2014 and what does that surprise tell us?","What did your data reveal about the sales structures of B2B SPOs?"]},
+    {q:"What are your key findings regarding the sales structure of B2B SPOs?",
+     follow:["What were the three most important findings about the challenges of CRM in B2B SPOs?","What are important project characteristics that emerged from the data?"]},
+    {q:"What answers does your study give to each of your four research questions?",
+     follow:["How do RQ1 through RQ4 fit together into a single coherent picture?","Which research question proved hardest to answer, and why?"]},
+    {q:"What were the central themes of your thesis?",
+     follow:["Can you trace how one of those themes developed through your coding process?","Which themes were you expecting, and which ones emerged unexpectedly?"]}
+  ],
+  "Ch6 \u2013 Findings CRM Strategy":[
+    {q:"How did your findings lead you to the strategy levers and heat maps?",
+     follow:["Test one of those levers against an alternative reading of the data \u2014 does it hold?","Why a heat map rather than a maturity model or process map?"]},
+    {q:"Where did your findings diverge across different respondent groups \u2014 project managers, consultants, industries?",
+     follow:["With so few respondents per group, how confident can you be those differences are meaningful?","In what ways do your findings differ between industries?"]},
+    {q:"How robust are your findings against alternative interpretations?",
+     follow:["Give me one case where you actively tried to falsify one of your interpretations.","Can you give an example of where you tested a competing interpretation?"]},
+    {q:"What common patterns emerged using Braun and Clarke\u2019s approach?",
+     follow:["Which of the findings surprised you personally, and why?","To what extent can your findings be transferred to contexts outside the DACH region?"]},
+    {q:"Which of your findings are the most interesting to you, and why?",
+     follow:["How do your findings relate to the existing literature in your field?","What is the most important result and why?"]}
+  ],
+  "Ch7 \u2013 Discussion":[
+    {q:"What theoretical contribution does Chapter 7 make that is genuinely new?",
+     follow:["Be precise: is this a contribution to theory, or a sophisticated contribution to practice?","Did the empirical results confirm, revise, or challenge your original framework?"]},
+    {q:"How far did the socio-technical lens actually shape your understanding \u2014 or was it largely decorative?",
+     follow:["What does your analysis imply for the practical design of CRM systems and organisations?","Show me where the social dominated the technical \u2014 and where it was the reverse."]},
+    {q:"How are your four research questions related to each other, resulting in an integrated picture?",
+     follow:["To what extent have the empirical results confirmed or changed your original assumptions?","What new theoretical insights does your discussion provide that the existing literature does not cover?"]},
+    {q:"How did you develop your CRM strategy framework in light of these findings?",
+     follow:["How robust is your framework in other contexts \u2014 outside DACH or outside SPOs?","What would you change about the framework in retrospect?"]},
+    {q:"To what extent did the socio-technical perspective influence your understanding of CRM strategies?",
+     follow:["What are examples of the sociotechnical relationship in your data?","What implications does your socio-technical analysis have for the design of CRM systems?"]},
+    {q:"Based on Chapter 7, what are the most important practical recommendations for SPO managers?",
+     follow:["How would a company implement your results step by step?","Who will benefit most from the framework \u2014 managers, consultants, or software providers?"]}
+  ],
+  "Ch8 \u2013 Conclusion":[
+    {q:"Summarise your contribution to knowledge as precisely as you can.",
+     follow:["Given how rapidly CRM technology changes, how durable is that contribution?","What specific recommendations for theory flow from your work?"]},
+    {q:"Who stands to benefit most from your framework \u2014 managers, consultants, or software vendors?",
+     follow:["Walk me through how a company would implement your framework in practice.","What is the single most important recommendation you would give an SPO manager today?"]},
+    {q:"How far can your findings travel \u2014 beyond DACH, beyond SPOs?",
+     follow:["What would need to change before you could claim the framework applies outside DACH?","Would it hold in a B2C context \u2014 and if not, what breaks first?"]},
+    {q:"What are the main limitations of your study, and how seriously should we take them?",
+     follow:["Which limitation concerns you most as you sit here today?","How does your sample size constrain the claims you are entitled to make?"]},
+    {q:"Where is your work at its strongest \u2014 and where is it most vulnerable?",
+     follow:["If a hostile examiner attacked the weakest point, what would your defence be?","What would have improved your work?"]},
+    {q:"With hindsight, what would you do differently?",
+     follow:["And what would that change have cost you in time, access, or depth?","If you could start the project again, how would you change the methodology?"]},
+    {q:"What research does your work open up \u2014 and where would you start?",
+     follow:["What would be the main obstacle to carrying out that next study?","Which is potentially the most fruitful area of further research?"]},
+    {q:"What do you plan to publish from this work, and in which outlets?",
+     follow:["Is your intended audience primarily academic or practitioner?","Do you have ideas or plans for publishing elements of your research?"]}
+  ],
+  "Closing":[
+    {q:"Last question: what have you done here that merits the award of a doctorate?",
+     follow:["If the panel retains just one sentence from today, what should it be?"]},
+    {q:"What has doing this doctorate taught you \u2014 about research, and about yourself?",
+     follow:["What would you tell someone starting out in this research area today?"]},
+    {q:"Why should anyone outside this room care about your work?",
+     follow:["What is the relevance of your work specifically to CRM software providers?","What are the main achievements of your research?"]},
+    {q:"What have you learned from the process of doing your doctorate?",
+     follow:["What advice would you give to a research student entering this area?","How long-term are your contributions?"]}
+  ]
+};
+
+/* Build a session list by picking randomly from each chapter pool */
+const CHAPTER_ORDER=["Opening","Ch1 \u2013 Introduction","Ch2 \u2013 Literature DT","Ch3 \u2013 Literature CRM",
+  "Ch4 \u2013 Methodology","Ch5 \u2013 Findings Participants","Ch6 \u2013 Findings CRM Strategy",
+  "Ch7 \u2013 Discussion","Ch8 \u2013 Conclusion","Closing"];
+
+function buildSessionBank(totalTarget){
+  // Distribute questions proportionally across chapters
+  const nChapters=CHAPTER_ORDER.length;
+  const base=Math.floor(totalTarget/nChapters);
+  let remainder=totalTarget-base*nChapters;
+  const alloc=CHAPTER_ORDER.map((ch,i)=>{
+    const pool=POOL[ch]||[];
+    let n=Math.min(base+(remainder>0?1:0), pool.length);
+    if(remainder>0) remainder--;
+    // Opening and Closing always get exactly 1
+    if(ch==="Opening"||ch==="Closing") n=1;
+    return {ch,n};
+  });
+  // Redistribute if Opening/Closing freed up slots
+  let freed=alloc.reduce((a,x)=>a+x.n,0);
+  let diff=totalTarget-freed;
+  // Give extra to methodology and discussion (typically more questions there)
+  const priority=["Ch4 \u2013 Methodology","Ch7 \u2013 Discussion","Ch3 \u2013 Literature CRM","Ch6 \u2013 Findings CRM Strategy"];
+  for(const ch of priority){
+    if(diff<=0) break;
+    const entry=alloc.find(a=>a.ch===ch);
+    const pool=POOL[ch]||[];
+    const canAdd=pool.length-entry.n;
+    const add=Math.min(diff,canAdd);
+    entry.n+=add; diff-=add;
+  }
+
+  const result=[];
+  for(const {ch,n} of alloc){
+    const pool=(POOL[ch]||[]).slice();
+    // Shuffle pool
+    for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+    for(let i=0;i<n&&i<pool.length;i++){
+      result.push({cat:ch,q:pool[i].q,follow:pool[i].follow});
+    }
+  }
+  return result;
+}
+
+/* Flat BANK for the reference panel (show all) */
+const BANK=[];
+for(const ch of CHAPTER_ORDER){
+  (POOL[ch]||[]).forEach(item=>BANK.push({cat:ch,...item}));
+}
+
+/* render bank *//* render bank *//* render bank */
+(()=>{
+  let h="";
+  BANK.forEach((b,i)=>{
+    h+=`<h4>${i+1}. ${b.cat}</h4><ul><li><b>Q:</b> ${b.q}</li>`;
+    b.follow.forEach((f,fi)=>{ h+=`<li><b>${i+1}.${fi+1}</b> <em>${f}</em></li>`; });
+    h+="</ul>";
+  });
+  document.getElementById("bankBody").innerHTML=h;
+})();
+
+/* ══════════════════════════════════════
+   CONFIG + STATE
+   ══════════════════════════════════════ */
+const isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+const hasSR=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
+// Android Chrome has SR → voice mode. iOS has no SR → type mode with dictation hint.
+const cfg={mode:(hasSR?"voice":"type"),count:25,probe:"on",voice:true,shuffle:false,silence:(hasSR?9:0)};
+let sess=null;
+
+/* segmented controls */
+document.querySelectorAll(".seg").forEach(seg=>{
+  seg.addEventListener("click",e=>{
+    const b=e.target.closest("button");if(!b)return;
+    seg.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+    const g=seg.dataset.g,v=b.dataset.v;
+    if(g==="count")cfg.count=+v;
+    else if(g==="silence")cfg.silence=+v;
+    else cfg[g]=v;
+    if(g==="mode")document.getElementById("micWarn").style.display=v==="voice"?"block":"none";
+  });
+});
+document.getElementById("chkVoice").addEventListener("change",e=>cfg.voice=e.target.checked);
+document.getElementById("chkShuffle").addEventListener("change",e=>cfg.shuffle=e.target.checked);
+
+/* ── Mobile / SR auto-setup ── */
+if(!hasSR){
+  // No speech recognition (iOS Safari etc) → force type mode
+  cfg.mode="type"; cfg.silence=0;
+  document.querySelectorAll('[data-g="mode"] button').forEach(b=>{
+    b.setAttribute("aria-pressed", b.dataset.v==="type");
+  });
+  document.querySelectorAll('[data-g="silence"] button').forEach(b=>{
+    b.setAttribute("aria-pressed", b.dataset.v==="0");
+  });
+  document.getElementById("micWarn").style.display="none";
+  const note=document.createElement("div");
+  note.className="warn";
+  note.innerHTML="<b>No speech recognition in this browser.</b> Type mode is active. "+
+    "Tip: use the <b>\U0001f3a4 dictation button</b> on your keyboard to speak your answers. "+
+    "For full voice mode, use <b>Chrome</b> (desktop or Android).";
+  document.getElementById("micWarn").parentNode.insertBefore(note, document.getElementById("micWarn").nextSibling);
+} else if(isMobile){
+  // Has SR (Android Chrome) → keep voice mode but show helpful note
+  document.getElementById("micWarn").innerHTML=
+    "<b>Mobile voice mode:</b> Speech recognition is active. "+
+    "If Chrome asks for microphone permission, tap <b>Allow</b>. "+
+    "For the smoothest experience, open this page via <b>https://</b> (e.g. GitHub Pages) — Chrome will remember the permission.";
+}
+
+/* ══════════════════════════════════════
+   SPEECH — robust rewrite
+   ══════════════════════════════════════ */
+const ACKS=["Thank you.","Right.","I see.","Noted.","Mm-hm.","Understood.","Okay.",
+            "Fine.","Good.","Thank you, that's helpful.","Right — let's continue.","Quite."];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+let chosenVoice=null;
+const loadVoices=()=>{
+  const v=speechSynthesis.getVoices();if(!v.length)return;
+  chosenVoice=v.find(x=>/en-GB/i.test(x.lang)&&/Kate|Serena|Sonia|Libby/i.test(x.name))
+    ||v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||v[0];
+};
+if("speechSynthesis"in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+
+function speak(text,done){
+  if(!cfg.voice||!("speechSynthesis"in window)){done&&done();return;}
+  speechSynthesis.cancel();
+  ttsPlaying=true;
+  document.getElementById("dot").classList.remove("on");
+  document.getElementById("reclbl").textContent="Your answer";
+  const u=new SpeechSynthesisUtterance(text);
+  if(chosenVoice){u.voice=chosenVoice;u.lang=chosenVoice.lang;}else u.lang="en-GB";
+  u.rate=0.96;
+  setStatus("the examiner is speaking…","talk");
+  let fired=false;
+  const fin=()=>{if(!fired){fired=true;ttsPlaying=false;finalBuf="";interimBuf="";done&&done();}};
+  u.onend=fin; u.onerror=fin;
+  // safety timeout: if onend never fires
+  setTimeout(fin, text.length*85+3000);
+  speechSynthesis.speak(u);
+}
+
+/* ── STT: simple, stateless per-question ── */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let recog=null, recognizing=false, finalBuf="", interimBuf="", lastSpeech=0, silTimer=null;
+let ttsPlaying=false; // ignore mic input while examiner speaks
+let micPermDenied=false;
+let finalParts=[], finalSeen={}; // dedupe final segments by index
+
+function buildRecog(){
+  if(!SR)return null;
+  const r=new SR();
+  r.lang="en-GB"; r.continuous=true; r.interimResults=true;
+  r.onstart=()=>{ recognizing=true; lastSpeech=Date.now(); };
+  r.onresult=ev=>{
+    if(ttsPlaying) return; // ignore mic input while examiner speaks
+    lastSpeech=Date.now();
+    interimBuf="";
+    // Only process NEW results from ev.resultIndex onward; track finals by index
+    for(let i=ev.resultIndex;i<ev.results.length;i++){
+      const res=ev.results[i];
+      const txt=res[0].transcript;
+      if(res.isFinal){
+        if(!finalSeen[i]){            // capture each final segment exactly once
+          finalSeen[i]=true;
+          const clean=txt.trim();
+          // "next" voice command?
+          if(/^(next|next question)\.?$/i.test(clean)){
+            finishAnswer();
+            return;
+          }
+          finalParts.push(clean);
+          finalBuf=finalParts.join(" ");
+        }
+      }else{
+        interimBuf+=txt;
+      }
+    }
+    renderLive();
+  };
+  r.onerror=ev=>{
+    const msg=ev.error||"";
+    if(/not-allowed|service-not-allowed/.test(msg)){
+      recognizing=false;
+      micPermDenied=true;
+      setStatus("microphone blocked \u2014 allow access in browser settings","");
+      document.getElementById("liveTx").innerHTML='<span class="ph">Microphone blocked. Allow access in your browser settings, then tap below.</span>';
+      showMicResume();
+    }
+    // no-speech, aborted, network: ignore — onend will handle restart
+  };
+  r.onend=()=>{
+    // New SR session resets result indices — clear the per-session dedupe map
+    finalSeen={};
+    // If we're still supposed to be recording, silently restart (Android keeps cutting off)
+    if(recognizing && !ttsPlaying && !micPermDenied){
+      try{
+        r.start();
+      }catch(e){
+        // Brief delay then retry once
+        setTimeout(()=>{
+          if(recognizing && !ttsPlaying){
+            try{r.start();}catch(e2){
+              document.getElementById("dot").classList.remove("on");
+              showMicResume();
+            }
+          }
+        },250);
+      }
+    }else{
+      document.getElementById("dot").classList.remove("on");
+    }
+  };
+  return r;
+}
+
+function startListening(){
+  finalBuf=""; interimBuf=""; finalParts=[]; finalSeen={}; renderLive();
+  document.getElementById("liveTx").innerHTML='<span class="ph">Speak freely — your words appear here.</span>';
+  if(cfg.mode==="type"){
+    document.getElementById("typedTx").focus();
+    setStatus("your answer","live");
+    return;
+  }
+  if(!SR){
+    setStatus("speech recognition not supported — use Chrome","");
+    renderCtrl("reading");
+    return;
+  }
+
+  if(isMobile){
+    // Mobile (Android): fresh recognizer each question, then let onend silently restart
+    recognizing=false;
+    if(recog){try{recog.abort();}catch(e){}}
+    recog=buildRecog();
+    recognizing=true; lastSpeech=Date.now();
+    // small delay ensures previous instance fully released
+    try{
+      recog.start();
+    }catch(e){
+      setTimeout(()=>{try{recog.start();}catch(e2){showMicResume();}},200);
+    }
+  } else {
+    // Desktop: reuse running recog if possible
+    if(recognizing && recog){
+      setStatus("the examiner is listening…","live");
+      document.getElementById("dot").classList.add("on");
+      document.getElementById("reclbl").textContent="Recording — speak freely";
+      startSilWatch();
+      return;
+    }
+    if(!recog) recog=buildRecog();
+    recognizing=true; lastSpeech=Date.now();
+    try{
+      recog.start();
+    }catch(e){
+      if(recognizing) return;
+      setStatus("tap the mic button below to start","");
+      showMicResume();
+      return;
+    }
+  }
+
+  setStatus("the examiner is listening…","live");
+  document.getElementById("dot").classList.add("on");
+  document.getElementById("reclbl").textContent="Recording — speak freely";
+  startSilWatch();
+}
+
+function startSilWatch(){
+  clearInterval(silTimer);
+  if(cfg.mode!=="voice"||cfg.silence<=0)return;
+  silTimer=setInterval(()=>{
+    if(!recognizing||(sess&&sess.paused))return;
+    const idle=(Date.now()-lastSpeech)/1000;
+    const limit=finalBuf.trim().length>0?cfg.silence:Math.max(cfg.silence*2,20);
+    if(idle>=limit){clearInterval(silTimer);finishAnswer();}
+    else if(idle>limit-2.2)setStatus("pause detected — continuing…","talk");
+  },500);
+}
+
+function stopListening(){
+  clearInterval(silTimer);
+  if(isMobile && recog){
+    // Mobile: stop between questions. Set flag first so onend won't auto-restart.
+    recognizing=false;
+    try{recog.stop();}catch(e){}
+  }
+  document.getElementById("dot").classList.remove("on");
+  document.getElementById("reclbl").textContent="Your answer";
+  const result = cfg.mode==="type"
+    ?document.getElementById("typedTx").value.trim()
+    :(finalBuf+(interimBuf?" "+interimBuf:"")).trim();
+  // Strip voice commands from end of answer
+  return result.replace(/\b(next|next question|skip)\s*$/i,"").trim();
+}
+
+function showMicResume(){
+  // Only show when permission denied OR mic genuinely unavailable
+  if(cfg.mode!=="voice"||ttsPlaying) return;
+  if(!micPermDenied && recognizing) return; // normal operation — don't show
+  const box=document.getElementById("liveTx");
+  if(document.getElementById("micResumeBtn")) return;
+  const btn=document.createElement("button");
+  btn.id="micResumeBtn";
+  btn.className="btn start";
+  btn.style.cssText="margin-top:10px;font-size:14px";
+  btn.innerHTML="\U0001f3a4 Tap to resume microphone";
+  btn.onclick=()=>{
+    btn.remove();
+    micPermDenied=false;
+    if(recog){try{recog.abort();}catch(e){}}
+    recog=buildRecog();
+    recognizing=true; lastSpeech=Date.now();
+    try{ recog.start(); }catch(e){ setTimeout(()=>{try{recog.start();}catch(e2){}},200); }
+    document.getElementById("dot").classList.add("on");
+    document.getElementById("reclbl").textContent="Recording \u2014 speak freely";
+    setStatus("the examiner is listening\u2026","live");
+    startSilWatch();
+  };
+  box.appendChild(btn);
+}
+
+function renderLive(){
+  if(cfg.mode==="type")return;
+  document.getElementById("liveTx").innerHTML=(finalBuf||interimBuf)
+    ?finalBuf+(interimBuf?` <span class="interim">${interimBuf}</span>`:"")
+    :'<span class="ph">Speak freely — your words appear here.</span>';
+}
+
+/* ══════════════════════════════════════
+   UI helpers
+   ══════════════════════════════════════ */
+function setStatus(t,cls){const el=document.getElementById("status");el.textContent=t;el.className="status"+(cls?" "+cls:"");}
+function showScreen(id){
+  ["s-setup","s-exam","s-review"].forEach(s=>{document.getElementById(s).style.display=s===id?"flex":"none";});
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function fmt(sec){const m=Math.floor(sec/60),s=sec%60;return m+":"+String(s).padStart(2,"0");}
+
+/* ══════════════════════════════════════
+   NUMBERING LOGIC
+   ══════════════════════════════════════ */
+/* qNum → "N" for main questions, "N.1" for the one follow-up per question.
+   We track a running main index (1-based). */
+function qLabel(mainIdx,isFollow){
+  return isFollow ? `${mainIdx}.1` : `${mainIdx}`;
+}
+
+/* ══════════════════════════════════════
+   SESSION ENGINE
+   ══════════════════════════════════════ */
+function buildList(){
+  let list=buildSessionBank(cfg.count);
+  if(cfg.shuffle){
+    const open=list[0], close=list[list.length-1];
+    let mid=list.slice(1,-1).sort(()=>Math.random()-.5);
+    list=[open,...mid,close];
+  }
+  return list;
+}
+
+document.getElementById("btnStart").addEventListener("click",()=>{
+  cfg.voice=document.getElementById("chkVoice").checked;
+  cfg.shuffle=document.getElementById("chkShuffle").checked;
+  sess={list:buildList(),i:0,phase:"main",tx:[],started:Date.now(),
+        paused:false,pausedAcc:0,qStart:0,curFollow:null,mainNum:0};
+  document.getElementById("typedTx").style.display=cfg.mode==="type"?"block":"none";
+  document.getElementById("liveTx").style.display=cfg.mode==="type"?"none":"block";
+  document.getElementById("clockRow").style.display="flex";
+  micPermDenied=false;
+  showScreen("s-exam");startClock();
+  // Request mic permission once upfront (desktop voice mode only)
+  if(cfg.mode==="voice"&&hasSR&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
+    navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
+      stream.getTracks().forEach(t=>t.stop());
+      askCurrent();
+    }).catch(()=>askCurrent());
+  }else{
+    askCurrent();
+  }
+});
+
+function askCurrent(){
+  const item=sess.list[sess.i],total=sess.list.length;
+  const isFollow=sess.phase==="follow";
+  if(!isFollow) sess.mainNum=sess.i+1; // set on main questions only
+  const label=qLabel(sess.mainNum,isFollow);
+  const text=isFollow?sess.curFollow:item.q;
+
+  document.getElementById("qmeta").innerHTML=
+    `<span class="qnum-main">Q ${label}</span><span class="qnum-of"> / ${total}</span>`;
+  document.getElementById("qtext").textContent=text;
+  document.getElementById("qtext").className="qtext"+(isFollow?" follow":"");
+  document.getElementById("progFill").style.width=((sess.i+(isFollow?.5:0))/total*100)+"%";
+  // ring timer: circumference = 2*pi*38 = 238.76
+  const pct=(sess.i+(isFollow?.5:0))/total;
+  const offset=238.76*(1-pct);
+
+
+  finalBuf="";interimBuf="";
+  document.getElementById("typedTx").value="";
+  renderLive();
+  if(cfg.mode==="type")document.getElementById("liveTx").innerHTML="";
+  sess.qStart=nowSec();
+
+  // brief acknowledgement — not on very first question
+  const first=sess.i===0&&sess.phase==="main";
+  let spoken=text;
+  if(!first&&cfg.voice&&Math.random()<(isFollow?.5:.7))spoken=pick(ACKS)+" "+text;
+
+  // Show "Start Answer" + "Skip" while question is being read
+  renderCtrl("reading");
+  speak(spoken,()=>{
+    // TTS done → auto-start recording
+    autoStartAnswer();
+  });
+}
+
+function autoStartAnswer(){
+  setStatus("","");
+  if(cfg.mode==="type"){
+    renderCtrl("answering");
+    document.getElementById("typedTx").focus();
+    setStatus("your answer","live");
+  }else{
+    renderCtrl("answering");
+    startListening();
+  }
+}
+
+function renderCtrl(state){
+  const c=document.getElementById("controls");c.innerHTML="";
+  const mk=(label,cls,fn)=>{
+    const b=document.createElement("button");b.className="btn "+cls;b.innerHTML=label;
+    b.onclick=fn;c.appendChild(b);return b;
+  };
+
+  if(state==="reading"){
+    // Question is being read aloud — user can jump in or skip
+    mk("&#9654; Start answer","start",()=>{
+      if("speechSynthesis"in window)speechSynthesis.cancel();
+      autoStartAnswer();
+    });
+    mk("&#9197; Skip question","",()=>{
+      if("speechSynthesis"in window)speechSynthesis.cancel();
+      skipQuestion();
+    });
+    return;
+  }
+
+  if(state==="answering"){
+    if(cfg.mode==="type"){
+      mk("Done — next question &#10140;","done",()=>{ finishAnswer(); });
+      mk("&#9197; Skip","",()=>{ skipQuestion(); });
+    }else{
+      mk("Next question &#10140;","done",()=>{ finishAnswer(); });
+      mk("&#9197; Skip","",()=>{ stopListening(); skipQuestion(); });
+    }
+    return;
+  }
+}
+
+function skipQuestion(){
+  document.getElementById("dot").classList.remove("on");
+  document.getElementById("reclbl").textContent="Your answer";
+  // log empty answer
+  const item=sess.list[sess.i];
+  const isFollow=sess.phase==="follow";
+  const label=qLabel(sess.mainNum,isFollow);
+  sess.tx.push({
+    label,qIndex:sess.i,cat:item.cat,type:isFollow?"follow":"main",
+    question:isFollow?sess.curFollow:item.q,answer:"",secs:Math.round(nowSec()-sess.qStart)
+  });
+  setStatus("","");
+  if(!isFollow&&cfg.probe==="on"){
+    sess.phase="follow";sess.curFollow=pick(item.follow);askCurrent();
+  }else{
+    sess.phase="main";sess.curFollow=null;sess.i++;
+    if(sess.i>=sess.list.length)endSession();else askCurrent();
+  }
+}
+
+
+function finishAnswer(){
+  document.getElementById("dot").classList.remove("on");
+  document.getElementById("reclbl").textContent="Your answer";
+  const ans=stopListening();
+  const item=sess.list[sess.i];
+  const isFollow=sess.phase==="follow";
+  const label=qLabel(sess.mainNum,isFollow);
+  sess.tx.push({
+    label,qIndex:sess.i,cat:item.cat,type:isFollow?"follow":"main",
+    question:isFollow?sess.curFollow:item.q,answer:ans,secs:Math.round(nowSec()-sess.qStart)
+  });
+  setStatus("","");
+  if(!isFollow&&cfg.probe==="on"){
+    sess.phase="follow";
+    sess.curFollow=pick(item.follow);
+    askCurrent();
+  }else{
+    sess.phase="main";sess.curFollow=null;sess.i++;
+    if(sess.i>=sess.list.length)endSession();else askCurrent();
+  }
+}
+
+/* ══════════════════════════════════════
+   CLOCK + PACE
+   ══════════════════════════════════════ */
+let clockTimer=null;
+function nowSec(){return(Date.now()-sess.started-sess.pausedAcc)/1000;}
+function startClock(){
+  clearInterval(clockTimer);
+  clockTimer=setInterval(()=>{
+    if(!sess||sess.paused)return;
+    const s=Math.floor(nowSec());
+    document.getElementById("clock").textContent=fmt(s);
+    const per=90*60/sess.list.length,drift=s-sess.i*per;
+    const pill=document.getElementById("pill");
+    if(drift>per*.8){pill.className="pill slow";pill.textContent="behind";}
+    else if(drift<-per*.8){pill.className="pill fast";pill.textContent="ahead";}
+    else{pill.className="pill ok";pill.textContent="on pace";}
+  },1000);
+}
+
+document.getElementById("btnPause").addEventListener("click",function(){
+  if(!sess)return;
+  if(!sess.paused){
+    sess.paused=true;sess._ps=Date.now();sess._wr=recognizing;
+    recognizing=false;clearInterval(silTimer);
+    if("speechSynthesis"in window)speechSynthesis.pause();
+    if(recog){try{recog.stop();}catch(e){}}
+    this.textContent="▶ Resume";setStatus("paused","");
+  }else{
+    sess.paused=false;sess.pausedAcc+=Date.now()-sess._ps;
+    if("speechSynthesis"in window)speechSynthesis.resume();
+    if(sess._wr){recognizing=true;lastSpeech=Date.now();if(recog){try{recog.start();}catch(e){}}startSilWatch();setStatus("the examiner is listening…","live");}
+    this.textContent="❚❚ Pause";
+  }
+});
+document.getElementById("btnEnd").addEventListener("click",()=>{if(confirm("End and show transcript?"))endSession();});
+
+/* ══════════════════════════════════════
+   REVIEW
+   ══════════════════════════════════════ */
+function endSession(){
+  if("speechSynthesis"in window)speechSynthesis.cancel();
+  recognizing=false;if(recog){try{recog.abort();}catch(e){}}
+  clearInterval(clockTimer);clearInterval(silTimer);
+  const total=Math.floor(nowSec());
+  // complete the ring
+
+  const mains=sess.tx.filter(t=>t.type==="main").length;
+  const answered=sess.tx.filter(t=>t.answer&&t.answer.length>2).length;
+  const words=sess.tx.reduce((a,t)=>a+(t.answer?t.answer.split(/\s+/).filter(Boolean).length:0),0);
+
+  document.getElementById("statRow").innerHTML=
+    `<div class="stat"><div class="num">${fmt(total)}</div><div class="lbl">Total time</div></div>
+     <div class="stat"><div class="num">${mains}</div><div class="lbl">Main questions</div></div>
+     <div class="stat"><div class="num">${answered}</div><div class="lbl">Answered</div></div>
+     <div class="stat"><div class="num">${words}</div><div class="lbl">Words spoken</div></div>`;
+
+  let html="";let openMain=false;
+  sess.tx.forEach(t=>{
+    if(t.type==="main"){
+      if(openMain)html+="</div>";
+      html+=`<div class="qa">
+        <div class="qlabel ex">Examiner · ${t.cat} · Q ${t.label}</div>
+        <div class="ex-q">${t.question}</div>${ansHTML(t)}
+        <div class="qt">⏱ ${fmt(t.secs)}</div>`;
+      openMain=true;
+    }else{
+      html+=`<div class="qlabel ex" style="margin-top:14px">Follow-up · Q ${t.label}</div>
+        <div class="ex-q f">${t.question}</div>${ansHTML(t)}`;
+    }
+  });
+  if(openMain)html+="</div>";
+  document.getElementById("txOut").innerHTML=html;
+  showScreen("s-review");
+}
+function ansHTML(t){
+  if(t.answer&&t.answer.trim())
+    return`<div class="qlabel ca" style="margin-top:8px">You</div><div class="ca-a">${esc(t.answer)}</div>`;
+  return`<div class="ca-a empty">— no answer captured —</div>`;
+}
+function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
+
+function plainTx(){
+  let out="VIVA VOCE — MOCK DEFENCE · TRANSCRIPT\n";
+  out+="Lucas Klopfer · DBA · CRM Strategy in B2B SPOs (DACH)\n";
+  out+="Date: "+new Date().toLocaleString("en-GB")+"\n";
+  out+="Total time: "+fmt(Math.floor(nowSec()))+"\n";
+  out+="=".repeat(62)+"\n\n";
+  let mainN=0;
+  sess.tx.forEach(t=>{
+    if(t.type==="main"){mainN++;out+=`\n--- ${t.label}. ${t.cat} ---\n`;}
+    out+=(t.type==="follow"?`  > EXAMINER (Q ${t.label}): `:`EXAMINER (Q ${t.label}): `)+t.question+"\n";
+    out+=(t.type==="follow"?"  ":"")+"CANDIDATE: "+(t.answer&&t.answer.trim()?t.answer:"[no answer]")+"\n";
+    out+=(t.type==="follow"?"  ":"")+"(time: "+fmt(t.secs)+")\n";
+  });
+  return out;
+}
+
+document.getElementById("btnCopy").addEventListener("click",function(){
+  const txt=plainTx(),self=this;
+  navigator.clipboard.writeText(txt)
+    .then(()=>{self.textContent="✓ Copied!";setTimeout(()=>self.textContent="⧉ Copy transcript",1800);})
+    .catch(()=>{const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();
+      self.textContent="✓ Copied!";setTimeout(()=>self.textContent="⧉ Copy transcript",1800);});
+});
+document.getElementById("btnDL").addEventListener("click",()=>{
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([plainTx()],{type:"text/plain;charset=utf-8"}));
+  a.download="Viva_Transcript_"+new Date().toISOString().slice(0,10)+".txt";
+  document.body.appendChild(a);a.click();a.remove();
+});
+document.getElementById("btnRestart").addEventListener("click",()=>{
+  document.getElementById("clockRow").style.display="none";showScreen("s-setup");
+});
+document.getElementById("btnTestVoice").addEventListener("click",()=>{
+  cfg.voice=true;
+  speak("Good afternoon. When you are ready, please begin by summarising your thesis.",()=>setOrb(""));
+});
+
+/* Service Worker removed for direct file:// compatibility */
+
+
+/* ── Home button ── */
+document.getElementById("btnHome").addEventListener("click",()=>{
+  const examActive=document.getElementById("s-exam").style.display!=="none";
+  if(examActive){
+    if(!confirm("Return to the start screen? Your current session will be lost.")) return;
+  }
+  // stop everything cleanly
+  if("speechSynthesis"in window)speechSynthesis.cancel();
+  recognizing=false; if(recog){try{recog.stop();}catch(e){}recog=null;}
+  if(typeof clockTimer!=="undefined")clearInterval(clockTimer);
+  if(typeof silTimer!=="undefined")clearInterval(silTimer);
+  sess=null;
+  document.getElementById("clockRow").style.display="none";
+  showScreen("s-setup");
+});
+</script>
+</body>
+</html>
